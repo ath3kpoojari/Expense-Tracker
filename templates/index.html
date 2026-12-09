@@ -93,7 +93,21 @@
     type: "doughnut",
     data: {
       labels: {{ chart_labels|tojson }},
-      datasets: [{ data: {{ chart_values|tojson }} }]
+   datasets: [{
+  data: {{ chart_values|tojson }},
+  backgroundColor: [
+    "#7189B8", // Muted blue
+    "#65A99B", // Soft teal
+    "#9A83C5", // Muted violet
+    "#C3A16F", // Champagne gold
+    "#7895A8", // Steel blue
+    "#A77F86", // Dusty rose
+    "#718B78"  // Sage green
+  ],
+  borderColor: "#191D26",
+  borderWidth: 2,
+  hoverOffset: 6
+}]
     }
   });
 </script>

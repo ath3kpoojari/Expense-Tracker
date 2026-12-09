@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Summary cards -->
+<section class="cards">
+  <div class="card">
+    <span>This month</span>
+    <strong>₹{{ "%.2f"|format(month_total) }}</strong>
+  </div>
+  <div class="card">
+    <span>Showing ({{ selected }})</span>
+    <strong>₹{{ "%.2f"|format(total) }}</strong>
+  </div>
+  <div class="card">
+    <span>Entries</span>
+    <strong>{{ expenses|length }}</strong>
+  </div>
+</section>
+
+<!-- Add form -->
+<section class="panel">
+  <h2>Add expense</h2>
+  <form action="{{ url_for('add') }}" method="POST" class="form-row">
+    <input type="text" name="title" placeholder="What did you buy?" required>
+    <input type="number" name="amount" placeholder="Amount (₹)" step="0.01" min="0.01" required>
+    <select name="category">
+      {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+    </select>
+    <input type="date" name="date" value="{{ today }}" required>
+    <button type="submit">Add</button>
+  </form>
+</section>
+
+<div class="grid">
+  <!-- List -->
+  <section class="panel">
+    <div class="list-header">
+      <h2>Expenses</h2>
+      <form method="GET" action="{{ url_for('index') }}">
+        <select name="category" onchange="this.form.submit()">
+          <option {% if selected == 'All' %}selected{% endif %}>All</option>
+          {% for c in categories %}
+            <option {% if selected == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+
+    {% if expenses %}
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for e in expenses %}
+        <tr>
+          <td>{{ e.date }}</td>
+          <td>{{ e.title }}</td>
+          <td><span class="tag">{{ e.category }}</span></td>
+          <td>₹{{ "%.2f"|format(e.amount) }}</td>
+          <td class="actions">
+            <a href="{{ url_for('edit', expense_id=e.id) }}">Edit</a>
+            <form action="{{ url_for('delete', expense_id=e.id) }}" method="POST"
+                  onsubmit="return confirm('Delete this expense?');">
+              <button type="submit" class="link-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="empty">No expenses yet. Add your first one above.</p>
+    {% endif %}
+  </section>
+
+  <!-- Chart -->
+  <section class="panel">
+    <h2>By category</h2>
+    {% if chart_values %}
+      <canvas id="chart"></canvas>
+    {% else %}
+      <p class="empty">The chart appears once you add expenses.</p>
+    {% endif %}
+  </section>
+</div>
+
+{% if chart_values %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  // Data comes from Flask (Python) -> Jinja -> JavaScript
+  new Chart(document.getElementById("chart"), {
+    type: "doughnut",
+    data: {
+      labels: {{ chart_labels|tojson }},
+      datasets: [{ data: {{ chart_values|tojson }} }]
+    }
+  });
+</script>
+{% endif %}
+
+{% endblock %}

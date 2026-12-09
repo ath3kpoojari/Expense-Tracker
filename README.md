@@ -1,4 +1,3 @@
-![Uploading Screenshot 2026-12-09 151719.png…]()
 # Student Expense Tracker
 
 A web app to record daily expenses, filter them by category and see a chart of where the money goes.

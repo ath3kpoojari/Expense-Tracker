@@ -55,3 +55,6 @@ Browser -> Flask route -> SQL query on SQLite -> HTML template -> Browser
 - User login (each student sees only their data)
 - Monthly budget limit with a warning
 - Export to CSV
+
+- <img width="1151" height="910" alt="Screenshot 2026-12-09 151719" src="https://github.com/user-attachments/assets/76c59343-0838-4b65-afdf-fc7d7bc5f74e" />
+
